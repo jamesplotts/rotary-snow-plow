@@ -1,0 +1,10 @@
+out/*.obj
+out/*.mtl
+.venv/
+bin/
+obj/
+Paths.user
+source/
+reference/
+/Models/
+/Textures/

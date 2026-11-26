@@ -1,0 +1,1300 @@
+{
+  "objects": [
+    {
+      "identifier": "jamesplotts/up-rotary-900074",
+      "metadata": {
+        "name": "UP 900074 Rotary Snow Plow",
+        "description": "1922 ALCO-Cooke Leslie-type 10-scoop steam rotary snow plow (UP 03005 / 074 / 900074). Open the Equipment tab to run the rotary engine, throw snow left or right, and control the headlight.",
+        "tags": [
+          "mow",
+          "rotary",
+          "snowplow"
+        ],
+        "credits": "Modelled from UtahRails UP #074 diagram and ALCO-Cooke prototypes by jamesplotts"
+      },
+      "definition": {
+        "kind": "Car",
+        "modelIdentifier": "rr/xm-1937-aar-40ft-boxcar",
+        "carType": "MW",
+        "visibleInPlacer": true,
+        "basePrice": 4500,
+        "baseRoadNumber": "900074",
+        "weightEmpty": 203000,
+        "truckIdentifier": "rr/truck.bettendorf.conventional",
+        "loadSlots": [],
+        "truckSeparation": 5.334,
+        "length": 12.86,
+        "couplerHeight": 0.88,
+        "airHosePosition": [
+          -0.3465,
+          0.9282,
+          0.06
+        ],
+        "brakeAnimations": [],
+        "maximumCurveDegrees": 35.0,
+        "defaultProperties": {},
+        "styles": {
+          "Renderer.body": {
+            "color": "18181A",
+            "customize-color": "Carbody / Tank"
+          },
+          "Renderer.body.deck": {
+            "color": "141416",
+            "customize-color": "Tank Deck"
+          },
+          "Renderer.steel": {
+            "color": "141416",
+            "customize-color": "Hood & Frame"
+          },
+          "Renderer.roof": {
+            "color": "111113",
+            "customize-color": "Roof"
+          },
+          "Renderer.pilot.beam": {
+            "color": "141416",
+            "customize-color": "Pilot Beam"
+          },
+          "Renderer.handrails": {
+            "color": "18181A",
+            "customize-color": "Railings"
+          },
+          "Renderer.runningBoard": {
+            "color": "141416",
+            "customize-color": "Running Board"
+          },
+          "Renderer.headlight": {
+            "color": "141416",
+            "customize-color": "Headlight"
+          },
+          "Renderer.truck": {
+            "color": "141416",
+            "customize-color": "Trucks"
+          },
+          "Renderer.tires": {
+            "color": "18181A",
+            "customize-color": "Tires"
+          },
+          "Decal.lettering": {
+            "color": "F2F2F2",
+            "font-family": "serif",
+            "customize-color": "Lettering"
+          },
+          "Decal.roadNumber": {
+            "color": "F2F2F2",
+            "customize-color": "Number Color"
+          },
+          "Decal.numberBoard": {
+            "color": "FFFFFF",
+            "customize-color": "Number Board"
+          },
+          "Decal.railroadName": {
+            "color": "F2F2F2",
+            "text": "UNION PACIFIC",
+            "customize-color": "Railroad Color",
+            "customize-text": "Railroad Name"
+          },
+          "Decal.rotaryRoad": {
+            "text": "UNION PACIFIC",
+            "customize-text": "Railroad Name"
+          }
+        },
+        "components": {
+          "rotary-road-1": {
+            "kind": "Decal",
+            "size": [
+              1.32,
+              0.22,
+              0.35
+            ],
+            "content": "Text",
+            "styleClass": "lettering, rotaryRoad",
+            "name": "Rotary Road Name 1",
+            "transform": {
+              "position": [
+                1.495,
+                2.73,
+                -1.65
+              ],
+              "rotation": [
+                0,
+                0.707106769,
+                0,
+                -0.707106769
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rotary-road-2": {
+            "kind": "Decal",
+            "size": [
+              1.32,
+              0.22,
+              0.35
+            ],
+            "content": "Text",
+            "styleClass": "lettering, rotaryRoad",
+            "name": "Rotary Road Name 2",
+            "transform": {
+              "position": [
+                -1.495,
+                2.73,
+                -1.65
+              ],
+              "rotation": [
+                0,
+                0.707106769,
+                0,
+                0.707106769
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rotary-num-1": {
+            "kind": "Decal",
+            "size": [
+              0.95,
+              0.18,
+              0.35
+            ],
+            "content": "RoadNumber",
+            "styleClass": "lettering, roadNumber",
+            "name": "Rotary Number 1",
+            "transform": {
+              "position": [
+                1.495,
+                2.38,
+                -1.65
+              ],
+              "rotation": [
+                0,
+                0.707106769,
+                0,
+                -0.707106769
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rotary-num-2": {
+            "kind": "Decal",
+            "size": [
+              0.95,
+              0.18,
+              0.35
+            ],
+            "content": "RoadNumber",
+            "styleClass": "lettering, roadNumber",
+            "name": "Rotary Number 2",
+            "transform": {
+              "position": [
+                -1.495,
+                2.38,
+                -1.65
+              ],
+              "rotation": [
+                0,
+                0.707106769,
+                0,
+                0.707106769
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          }
+        }
+      }
+    },
+    {
+      "identifier": "jamesplotts/up-rotary-900074-tender",
+      "metadata": {
+        "name": "UP 900074 Rotary Tender",
+        "description": "USRA riveted steel coal & water tender for the 1922 ALCO-Cooke Rotary Snow Plow (30,000 lb coal, 9,000 gal water; refills at coaling towers & water columns).",
+        "tags": [
+          "mow",
+          "rotary",
+          "tender"
+        ],
+        "credits": "Uses Railroader native USRA P-43 tender model; configured by jamesplotts"
+      },
+      "definition": {
+        "kind": "Car",
+        "styles": {
+          "Renderer.body": {
+            "color": "18181A",
+            "customize-color": "Carbody / Tank"
+          },
+          "Renderer.body.deck": {
+            "color": "141416",
+            "customize-color": "Tank Deck"
+          },
+          "Renderer.steel": {
+            "color": "141416",
+            "customize-color": "Hood & Frame"
+          },
+          "Renderer.roof": {
+            "color": "111113",
+            "customize-color": "Roof"
+          },
+          "Renderer.pilot.beam": {
+            "color": "141416",
+            "customize-color": "Pilot Beam"
+          },
+          "Renderer.handrails": {
+            "color": "18181A",
+            "customize-color": "Railings"
+          },
+          "Renderer.runningBoard": {
+            "color": "141416",
+            "customize-color": "Running Board"
+          },
+          "Renderer.headlight": {
+            "color": "141416",
+            "customize-color": "Headlight"
+          },
+          "Renderer.truck": {
+            "color": "141416",
+            "customize-color": "Trucks"
+          },
+          "Renderer.tires": {
+            "color": "18181A",
+            "customize-color": "Tires"
+          },
+          "Decal.lettering": {
+            "color": "F2F2F2",
+            "font-family": "serif",
+            "customize-color": "Lettering"
+          },
+          "Decal.roadNumber": {
+            "color": "F2F2F2",
+            "customize-color": "Number Color"
+          },
+          "Decal.numberBoard": {
+            "color": "FFFFFF",
+            "customize-color": "Number Board"
+          },
+          "Decal.railroadName": {
+            "color": "F2F2F2",
+            "text": "UNION PACIFIC",
+            "customize-color": "Railroad Color",
+            "customize-text": "Railroad Name"
+          },
+          "Decal.rotaryRoad": {
+            "text": "UNION PACIFIC",
+            "customize-text": "Railroad Name"
+          }
+        },
+        "modelIdentifier": "rr/lt-462-p43a",
+        "carType": "MW",
+        "visibleInPlacer": true,
+        "basePrice": 1500,
+        "baseRoadNumber": "900074",
+        "weightEmpty": 78200,
+        "truckIdentifier": "rr/truck.usra.2axle",
+        "loadSlots": [
+          {
+            "maximumCapacity": 30000.0,
+            "loadUnits": "Pounds",
+            "requiredLoadIdentifier": "rr/coal"
+          },
+          {
+            "maximumCapacity": 9000.0,
+            "loadUnits": "Gallons",
+            "requiredLoadIdentifier": "rr/water"
+          }
+        ],
+        "truckSeparation": 5.49276,
+        "length": 9.488968,
+        "couplerHeight": 0.82,
+        "airHosePosition": [
+          -0.51,
+          0.941,
+          0.097
+        ],
+        "brakeAnimations": [
+          {
+            "clipName": "Brake Rig"
+          }
+        ],
+        "maximumCurveDegrees": 40.0,
+        "components": {
+          "coal-animation": {
+            "kind": "LoadAnimation",
+            "animation": {
+              "clipName": "Coal"
+            },
+            "slotIndex": 0,
+            "loadIdentifier": "rr/coal",
+            "loadObject": null,
+            "name": "Coal Animation",
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "decal-left": {
+            "kind": "Decal",
+            "size": [
+              5.0,
+              0.8,
+              0.05
+            ],
+            "content": "RailroadName",
+            "image": null,
+            "styleClass": "lettering, railroadName",
+            "name": "Decal Left",
+            "transform": {
+              "position": [
+                -1.50807,
+                2.189575,
+                -0.1012902
+              ],
+              "rotation": [
+                0.0,
+                0.707106769,
+                0.0,
+                0.707106769
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "decal-rear": {
+            "kind": "Decal",
+            "size": [
+              0.8,
+              1.0,
+              0.05
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "lettering, roadNumber",
+            "name": "Decal Rear",
+            "transform": {
+              "position": [
+                -0.000192140753,
+                2.211731,
+                -4.3829875
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.00000012
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "decal-right": {
+            "kind": "Decal",
+            "size": [
+              5.0,
+              0.8,
+              0.05
+            ],
+            "content": "RailroadName",
+            "image": null,
+            "styleClass": "lettering, railroadName",
+            "name": "Decal Right",
+            "transform": {
+              "position": [
+                1.50808656,
+                2.1895752,
+                -0.101290241
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                -0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "handbrake-tender": {
+            "kind": "PrefabControl",
+            "prefab": "HandbrakeWheel",
+            "name": "Handbrake Tender",
+            "transform": {
+              "position": [
+                -1.17106259,
+                2.4954834,
+                4.59386444
+              ],
+              "rotation": [
+                0.0,
+                -0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                0.8,
+                0.8,
+                0.8
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "ladder-1": {
+            "kind": "Ladder",
+            "height": 1.5,
+            "name": "Ladder 1",
+            "transform": {
+              "position": [
+                1.55737758,
+                1.27807617,
+                4.81346273
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071069
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "ladder-2": {
+            "kind": "Ladder",
+            "height": 1.5,
+            "name": "Ladder 2",
+            "transform": {
+              "position": [
+                -1.56009126,
+                1.10125732,
+                4.79524755
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                -0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "ladder-3": {
+            "kind": "Ladder",
+            "height": 1.0,
+            "name": "Ladder 3",
+            "transform": {
+              "position": [
+                -1.54359829,
+                0.7304077,
+                -4.52823257
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                -0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "ladder-4": {
+            "kind": "Ladder",
+            "height": 1.0,
+            "name": "Ladder 4",
+            "transform": {
+              "position": [
+                1.54423046,
+                0.635009766,
+                -4.460742
+              ],
+              "rotation": [
+                0.0,
+                0.7071068,
+                0.0,
+                0.7071068
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "ladder-5": {
+            "kind": "Ladder",
+            "height": 2.0,
+            "name": "Ladder 5",
+            "transform": {
+              "position": [
+                -0.8645691,
+                2.024292,
+                -4.53153038
+              ],
+              "rotation": [
+                0.0,
+                1.0,
+                0.0,
+                -8.301258e-08
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "loadtarget-coal": {
+            "kind": "LoadTarget",
+            "radius": 2.0,
+            "slotIndex": 0,
+            "name": "LoadTarget Coal",
+            "transform": {
+              "position": [
+                -3.278673e-05,
+                3.800171,
+                1.7842958
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.00000012
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "loadtarget-water": {
+            "kind": "LoadTarget",
+            "radius": 0.3,
+            "slotIndex": 1,
+            "name": "LoadTarget Water",
+            "transform": {
+              "position": [
+                5.27178127e-05,
+                3.27868652,
+                -3.224721
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.00000012
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "markerlight": {
+            "kind": "MarkerLight",
+            "radius": 1.25,
+            "end": 1,
+            "name": "MarkerLight",
+            "transform": {
+              "position": [
+                3.75179079e-05,
+                2.77160645,
+                -4.467656
+              ],
+              "rotation": [
+                -9.26095e-17,
+                0.0,
+                4.35058919e-17,
+                1.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "paint-tenderbody-headlight": {
+            "kind": "RendererGroup",
+            "styleClass": "headlight",
+            "material": {
+              "materialName": "Headlight"
+            },
+            "colorGamma": 1.0,
+            "name": "Headlight",
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "paint-tenderbody-railings": {
+            "kind": "RendererGroup",
+            "styleClass": "handrails",
+            "material": {
+              "materialName": "Railings"
+            },
+            "colorGamma": 1.0,
+            "name": "Railings",
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "paint-tenderbody-runningboard": {
+            "kind": "RendererGroup",
+            "styleClass": "runningBoard",
+            "material": {
+              "materialName": "RunningBoard"
+            },
+            "colorGamma": 1.0,
+            "name": "Running Board",
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "paint-tenderbody-tank": {
+            "kind": "RendererGroup",
+            "styleClass": "body",
+            "material": {
+              "materialName": "Tank A"
+            },
+            "colorGamma": 1.0,
+            "name": "Tank",
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "paint-tenderbody-tankdeck": {
+            "kind": "RendererGroup",
+            "styleClass": "body, deck",
+            "material": {
+              "materialName": "TankDeck"
+            },
+            "colorGamma": 1.0,
+            "name": "Tank Deck",
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "paint-tenderframe-pilotbeam": {
+            "kind": "RendererGroup",
+            "styleClass": "pilot, beam",
+            "material": {
+              "materialName": "PilotBeam"
+            },
+            "colorGamma": 1.0,
+            "name": "Pilot Beam",
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "paint-tenderframe-tank": {
+            "kind": "RendererGroup",
+            "styleClass": "body",
+            "material": {
+              "materialName": "Tank B"
+            },
+            "colorGamma": 1.0,
+            "name": "Tank",
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rear-headlight-control": {
+            "kind": "Script",
+            "scriptAsset": "rr/EnableComponentsPropertyEquals",
+            "scriptInline": "",
+            "parameters": {
+              "components": [
+                "rear-headlight-model",
+                "tender-light",
+                "tender-rear-decal-left",
+                "tender-rear-decal-right"
+              ],
+              "key": "customize.headlight.rear",
+              "value": "On",
+              "defaultEnabled": true
+            },
+            "name": "Rear Headlight Configuration",
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "rear-headlight-model": {
+            "kind": "DetailModel",
+            "model": "rr/TenderA_Headlight",
+            "offset": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "count": 1,
+            "cullScreenHeight": 0.02,
+            "name": "Rear Headlight",
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "tender-light": {
+            "kind": "Headlight",
+            "driver": "Headlight",
+            "forward": false,
+            "lighting": "ShadowCasting",
+            "name": "Tender Light",
+            "transform": {
+              "position": [
+                4.92522158e-05,
+                3.444641,
+                -4.315508
+              ],
+              "rotation": [
+                0.0,
+                1.00000012,
+                0.0,
+                -4.882594e-08
+              ],
+              "scale": [
+                1.02,
+                1.02,
+                1.02
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "tender-rear-decal-left": {
+            "kind": "Decal",
+            "size": [
+              0.25,
+              0.14,
+              0.05
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "numberBoard",
+            "name": "Tender Rear Decal Left",
+            "transform": {
+              "position": [
+                0.223451,
+                3.44466,
+                -4.05694
+              ],
+              "rotation": [
+                0.0,
+                -0.707106769,
+                0.0,
+                0.707106769
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "tender-rear-decal-right": {
+            "kind": "Decal",
+            "size": [
+              0.25,
+              0.14,
+              0.05
+            ],
+            "content": "RoadNumber",
+            "image": null,
+            "styleClass": "numberBoard",
+            "name": "Tender Rear Decal Right",
+            "transform": {
+              "position": [
+                -0.223451,
+                3.44466,
+                -4.05694
+              ],
+              "rotation": [
+                0.0,
+                0.707106769,
+                0.0,
+                0.707106769
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "water-animation": {
+            "kind": "LoadAnimation",
+            "animation": {
+              "clipName": "Water"
+            },
+            "slotIndex": 1,
+            "loadIdentifier": "rr/water",
+            "loadObject": null,
+            "name": "Water Animation",
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
+          "water-hatch": {
+            "kind": "ToggleAnimation",
+            "animation": {
+              "clipName": "Hatch"
+            },
+            "speed": 0.8,
+            "key": "water.hatch",
+            "targetColliderObject": {
+              "path": [
+                "tendera",
+                "Hatch"
+              ]
+            },
+            "title": "Water Hatch",
+            "messageTrue": "Click to Close",
+            "messageFalse": "Click to Open",
+            "name": "Water Hatch",
+            "transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          }
+        },
+        "defaultProperties": {
+          "style": {
+            "id": "jamesplotts/up-rotary-black"
+          }
+        }
+      }
+    },
+    {
+      "identifier": "jamesplotts/up-rotary-black",
+      "metadata": {
+        "name": "Union Pacific Black",
+        "description": "Steam-era utilitarian black with white lettering, as UP 03005 / 074 / 900074.",
+        "tags": [],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "Union Pacific Black",
+        "carIdentifiers": [
+          "jamesplotts/up-rotary-900074",
+          "jamesplotts/up-rotary-900074-tender"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "18181A",
+            "customize-color": "Carbody / Tank"
+          },
+          "Renderer.body.deck": {
+            "color": "141416",
+            "customize-color": "Tank Deck"
+          },
+          "Renderer.steel": {
+            "color": "141416",
+            "customize-color": "Hood & Frame"
+          },
+          "Renderer.roof": {
+            "color": "111113",
+            "customize-color": "Roof"
+          },
+          "Renderer.pilot.beam": {
+            "color": "141416",
+            "customize-color": "Pilot Beam"
+          },
+          "Renderer.handrails": {
+            "color": "18181A",
+            "customize-color": "Railings"
+          },
+          "Renderer.runningBoard": {
+            "color": "141416",
+            "customize-color": "Running Board"
+          },
+          "Renderer.headlight": {
+            "color": "141416",
+            "customize-color": "Headlight"
+          },
+          "Renderer.truck": {
+            "color": "141416",
+            "customize-color": "Trucks"
+          },
+          "Renderer.tires": {
+            "color": "18181A",
+            "customize-color": "Tires"
+          },
+          "Decal.lettering": {
+            "color": "F2F2F2",
+            "font-family": "serif",
+            "customize-color": "Lettering"
+          },
+          "Decal.roadNumber": {
+            "color": "F2F2F2",
+            "customize-color": "Number Color"
+          },
+          "Decal.numberBoard": {
+            "color": "FFFFFF",
+            "customize-color": "Number Board"
+          },
+          "Decal.railroadName": {
+            "color": "F2F2F2",
+            "text": "UNION PACIFIC",
+            "customize-color": "Railroad Color",
+            "customize-text": "Railroad Name"
+          },
+          "Decal.rotaryRoad": {
+            "text": "UNION PACIFIC",
+            "customize-text": "Railroad Name"
+          }
+        }
+      }
+    },
+    {
+      "identifier": "jamesplotts/up-rotary-mow-gray",
+      "metadata": {
+        "name": "MOW Gray",
+        "description": "Classic Rio Grande / C&TS Maintenance-of-Way light gray with black lettering.",
+        "tags": [],
+        "credits": "jamesplotts"
+      },
+      "definition": {
+        "kind": "CarStyle",
+        "name": "MOW Gray",
+        "carIdentifiers": [
+          "jamesplotts/up-rotary-900074",
+          "jamesplotts/up-rotary-900074-tender"
+        ],
+        "styles": {
+          "Renderer.body": {
+            "color": "8E9499",
+            "customize-color": "Carbody / Tank"
+          },
+          "Renderer.body.deck": {
+            "color": "565B60",
+            "customize-color": "Tank Deck"
+          },
+          "Renderer.steel": {
+            "color": "757B80",
+            "customize-color": "Hood & Frame"
+          },
+          "Renderer.roof": {
+            "color": "565B60",
+            "customize-color": "Roof"
+          },
+          "Renderer.pilot.beam": {
+            "color": "565B60",
+            "customize-color": "Pilot Beam"
+          },
+          "Renderer.handrails": {
+            "color": "383C40",
+            "customize-color": "Railings"
+          },
+          "Renderer.runningBoard": {
+            "color": "565B60",
+            "customize-color": "Running Board"
+          },
+          "Renderer.headlight": {
+            "color": "383C40",
+            "customize-color": "Headlight"
+          },
+          "Renderer.truck": {
+            "color": "222426",
+            "customize-color": "Trucks"
+          },
+          "Renderer.tires": {
+            "color": "222426",
+            "customize-color": "Tires"
+          },
+          "Decal.lettering": {
+            "color": "141416",
+            "font-family": "serif",
+            "customize-color": "Lettering"
+          },
+          "Decal.roadNumber": {
+            "color": "141416",
+            "customize-color": "Number Color"
+          },
+          "Decal.numberBoard": {
+            "color": "FFFFFF",
+            "customize-color": "Number Board"
+          },
+          "Decal.railroadName": {
+            "color": "141416",
+            "text": "D & R G W",
+            "customize-color": "Railroad Color",
+            "customize-text": "Railroad Name"
+          },
+          "Decal.rotaryRoad": {
+            "text": "D & R G W",
+            "customize-text": "Railroad Name"
+          }
+        }
+      }
+    }
+  ]
+}

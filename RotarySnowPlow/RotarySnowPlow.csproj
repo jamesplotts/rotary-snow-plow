@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>RotarySnowPlow</AssemblyName>
+    <RootNamespace>RotarySnowPlow</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <GameAssembly Include="Railroader.Modding" />
+    <GameAssembly Include="Railroader" />
+    <GameAssembly Include="Core" />
+    <GameAssembly Include="KeyValue.Runtime" />
+    <GameAssembly Include="UnityEngine" />
+    <GameAssembly Include="UnityEngine.CoreModule" />
+    <GameAssembly Include="UnityEngine.VFXModule" />
+    <GameAssembly Include="UnityEngine.ParticleSystemModule" />
+    <GameAssembly Include="netstandard" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Lib.Harmony" Version="2.4.3" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ModContent Include="$(MSBuildProjectDirectory)/Definitions.json" Dest="" />
+    <ModContent Include="$(MSBuildProjectDirectory)/Models/*.obj" Dest="Models/" />
+    <ModContent Include="$(MSBuildProjectDirectory)/Textures/*.png" Dest="Textures/" />
+  </ItemGroup>
+</Project>
