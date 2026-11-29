@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Effects;
 using HarmonyLib;
 using KeyValue.Runtime;
 using Model;
@@ -35,11 +36,12 @@ namespace RotarySnowPlow
             {
                 section.RebuildOnPropertyChange(kvo, RotaryController.KeyRunning);
                 section.RebuildOnPropertyChange(kvo, RotaryController.KeyThrowLeft);
+                section.RebuildOnPropertyChange(kvo, RotaryController.KeyNativeHeadlight);
                 section.RebuildOnPropertyChange(kvo, RotaryController.KeyHeadlight);
+                section.RebuildOnPropertyChange(kvo, RotaryController.KeyCabLight);
 
-                bool running = kvo[RotaryController.KeyRunning].BoolValueOrDefault(false);
                 bool throwLeft = kvo[RotaryController.KeyThrowLeft].BoolValueOrDefault(false);
-                bool headlight = kvo[RotaryController.KeyHeadlight].BoolValueOrDefault(true);
+                HeadlightController.State headlightState = RotaryController.GetHeadlightState(kvo);
 
                 section.AddFieldToggle("Rotary Engine",
                     () => kvo[RotaryController.KeyRunning].BoolValueOrDefault(false),
@@ -66,10 +68,28 @@ namespace RotarySnowPlow
                     }).Tooltip("Throw Right", "Flip the discharge chute right to throw snow to the right side of the track.");
                 }));
 
-                section.AddFieldToggle("Headlight",
-                    () => kvo[RotaryController.KeyHeadlight].BoolValueOrDefault(true),
-                    on => kvo[RotaryController.KeyHeadlight] = Value.Bool(on))
-                    .Tooltip("Headlight", "Toggle the front Pyle-National locomotive headlight.");
+                section.AddField("Headlight", section.ButtonStrip(strip =>
+                {
+                    strip.AddButtonSelectable("Off", headlightState == HeadlightController.State.Off, () =>
+                    {
+                        RotaryController.SetHeadlightState(kvo, HeadlightController.State.Off);
+                    }).Tooltip("Headlight Off", "Turn off the front Pyle-National locomotive headlight.");
+
+                    strip.AddButtonSelectable("Dim", headlightState == HeadlightController.State.Dim, () =>
+                    {
+                        RotaryController.SetHeadlightState(kvo, HeadlightController.State.Dim);
+                    }).Tooltip("Headlight Dim", "Set the front Pyle-National locomotive headlight to dim.");
+
+                    strip.AddButtonSelectable("Full", headlightState == HeadlightController.State.On, () =>
+                    {
+                        RotaryController.SetHeadlightState(kvo, HeadlightController.State.On);
+                    }).Tooltip("Headlight Full", "Set the front Pyle-National locomotive headlight to full bright.");
+                }));
+
+                section.AddFieldToggle("Cab Light",
+                    () => kvo[RotaryController.KeyCabLight].BoolValueOrDefault(true),
+                    on => kvo[RotaryController.KeyCabLight] = Value.Bool(on))
+                    .Tooltip("Cab Light", "Toggle the interior pilot-house ceiling lamp.");
 
                 section.AddField("Tender Fuel", () => FormatTenderFuel(car), UIPanelBuilder.Frequency.Fast)
                     .Tooltip("Tender Fuel", "Coal and water remaining in the tender coupled to the rear of the rotary snow plow.");

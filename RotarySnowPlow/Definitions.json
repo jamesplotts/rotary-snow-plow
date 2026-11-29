@@ -99,6 +99,33 @@
           }
         },
         "components": {
+          "headlight": {
+            "kind": "Headlight",
+            "driver": "Headlight",
+            "forward": true,
+            "lighting": "ShadowCasting",
+            "name": "Headlight",
+            "transform": {
+              "position": [
+                0.0,
+                3.909,
+                5.605
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "scale": [
+                0.92,
+                0.92,
+                0.6
+              ]
+            },
+            "parent": null,
+            "enabled": true
+          },
           "rotary-road-1": {
             "kind": "Decal",
             "size": [

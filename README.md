@@ -10,7 +10,7 @@ A playable 1922 ALCO-Cooke Leslie-type steam rotary snow plow and matching USRA 
   - Toggle **Rotary Engine** On/Off (smoothly spins the 10-scoop rotor up/down, fires up dark coal smoke from the smokestack, blasts a high-velocity white snow-throw plume from the discharge chute, and kicks up snow mist at the wheel mouth)
   - Adjust **Rotary Power** (`25%`–`100%`)
   - Switch **Snow Throw** between **Left** and **Right** (flips the single-plane triangular deflector hood `96°` over its horizontal pivot pin, reverses wheel rotation, and redirects the snow stream)
-  - Toggle the front **Headlight**
+  - Control the front **Headlight** (**Off** / **Dim** / **Full**) and toggle the interior **Cab Light**
   - Monitor live **Tender Fuel** (coal & water burn steadily from the coupled rear tender while the rotary works, at roughly 60% of a working steam locomotive's rate)
 - **Paint Schemes**: Comes in **Union Pacific Black** and **MOW Gray**, customizable in the Customize window.
 

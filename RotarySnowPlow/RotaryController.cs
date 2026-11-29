@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using Effects;
 using Game;
 using Game.State;
 using KeyValue.Runtime;
@@ -20,14 +21,18 @@ namespace RotarySnowPlow
     //      2) High-velocity bright-white snow-throw stream blasting out the ejection chute
     //      3) Swirling front rotor-mouth snow mist
     //    (with automatic Unity ParticleSystem fallback if no VFX asset is loaded)
-    //  - Controls the Pyle-National front headlight SpotLight + glowing lens material.
+    //  - Syncs the Pyle-National front headlight (native Railroader HeadlightController + emissive lens/number boards)
+    //    and interior pilot-house cab & firebox lights.
     internal sealed class RotaryController : MonoBehaviour
     {
         public const string KeyRunning = "rotary.running";
         public const string KeyThrowLeft = "rotary.throwLeft";
         public const string KeyPower = "rotary.power";
-        public const string KeyHeadlight = "rotary.headlight";
+        public const string KeyNativeHeadlight = "headlight";
+        public const string KeyHeadlight = "rotary.headlight"; // legacy v0.1.0 key
+        public const string KeyCabLight = "rotary.cabLight";
 
+        private static readonly int BaseColorProp = Shader.PropertyToID("_BaseColor");
         private static readonly int EmissionColorProp = Shader.PropertyToID("_EmissionColor");
 
         private Car _car;
@@ -73,7 +78,33 @@ namespace RotarySnowPlow
         public bool IsRunning => _car != null && _car.KeyValueObject[KeyRunning].BoolValueOrDefault(false);
         public bool ThrowLeft => _car != null && _car.KeyValueObject[KeyThrowLeft].BoolValueOrDefault(false);
         public float Power => _car != null ? Mathf.Clamp(_car.KeyValueObject[KeyPower].FloatValueOrDefault(0.85f), 0.25f, 1.0f) : 0.85f;
-        public bool HeadlightOn => _car != null && _car.KeyValueObject[KeyHeadlight].BoolValueOrDefault(true);
+        public HeadlightController.State HeadlightState => _car != null ? GetHeadlightState(_car.KeyValueObject) : HeadlightController.State.Off;
+        public bool CabLightOn => _car != null && _car.KeyValueObject[KeyCabLight].BoolValueOrDefault(true);
+
+        public static HeadlightController.State GetHeadlightState(KeyValueObject kvo)
+        {
+            if (kvo == null)
+                return HeadlightController.State.Off;
+            Value nativeVal = kvo[KeyNativeHeadlight];
+            if (nativeVal.Type != KeyValue.Runtime.ValueType.Null)
+                return HeadlightStateLogic.StatesFromInt(nativeVal.IntValue).Item1;
+            Value legacyVal = kvo[KeyHeadlight];
+            if (legacyVal.Type != KeyValue.Runtime.ValueType.Null)
+                return legacyVal.BoolValue ? HeadlightController.State.On : HeadlightController.State.Off;
+            return HeadlightController.State.Off;
+        }
+
+        public static void SetHeadlightState(KeyValueObject kvo, HeadlightController.State forwardState)
+        {
+            if (kvo == null)
+                return;
+            var current = kvo[KeyNativeHeadlight].Type != KeyValue.Runtime.ValueType.Null
+                ? HeadlightStateLogic.StatesFromInt(kvo[KeyNativeHeadlight].IntValue)
+                : (HeadlightController.State.Off, HeadlightController.State.Off);
+            int encoded = HeadlightStateLogic.IntFromStates(forwardState, current.Item2);
+            kvo[KeyNativeHeadlight] = Value.Int(encoded);
+            kvo[KeyHeadlight] = Value.Bool(forwardState != HeadlightController.State.Off);
+        }
 
         public void Setup(Car car, Transform rotor, Transform chute, Material headlightLensMat)
         {
@@ -85,6 +116,19 @@ namespace RotarySnowPlow
             if (_chute != null)
                 _chute.localRotation = Quaternion.Euler(0f, 0f, _chuteAngleZ);
 
+            // Migrate legacy v0.1.0 boolean headlight saves into Railroader's native "headlight" key.
+            if (StateManager.IsHost && _car?.KeyValueObject != null)
+            {
+                KeyValueObject kvo = _car.KeyValueObject;
+                if (kvo[KeyNativeHeadlight].Type == KeyValue.Runtime.ValueType.Null
+                    && kvo[KeyHeadlight].Type != KeyValue.Runtime.ValueType.Null)
+                {
+                    SetHeadlightState(kvo, kvo[KeyHeadlight].BoolValue
+                        ? HeadlightController.State.On
+                        : HeadlightController.State.Off);
+                }
+            }
+
             BuildHeadlight();
             BuildSmokeAndSnowEmitters();
             UpdateSnowEmitterTransform();
@@ -93,17 +137,32 @@ namespace RotarySnowPlow
 
         private void BuildHeadlight()
         {
-            var go = new GameObject("RotaryHeadlight");
-            go.transform.SetParent(transform, false);
-            go.transform.localPosition = new Vector3(0f, 3.91f, 5.62f);
-            go.transform.localRotation = Quaternion.Euler(4f, 0f, 0f);
-            _headlightSpot = go.AddComponent<Light>();
-            _headlightSpot.type = LightType.Spot;
-            _headlightSpot.color = new Color(1.0f, 0.88f, 0.65f);
-            _headlightSpot.intensity = 14f;
-            _headlightSpot.range = 160f;
-            _headlightSpot.spotAngle = 38f;
-            _headlightSpot.shadows = LightShadows.None;
+            // Prefer Railroader's native Headlight component (from Definitions.json), which provides the
+            // full shadow-casting URP SpotLight (1000..6000 intensity), volumetric light beam, occlusion,
+            // and glowing reflector flare driven automatically by LocomotiveLightingController.
+            bool hasNativeHeadlight = _car != null && _car.BodyTransform != null
+                && _car.BodyTransform.GetComponentInChildren<HeadlightController>(true) != null;
+
+            if (hasNativeHeadlight)
+            {
+                ModEntry.Log?.Info("RotarySnowPlow: using native Railroader HeadlightController on " + _car.DisplayName);
+            }
+            else
+            {
+                ModEntry.Log?.Warning("RotarySnowPlow: native HeadlightController not found; creating fallback SpotLight.");
+                var go = new GameObject("RotaryHeadlight");
+                go.transform.SetParent(transform, false);
+                go.transform.localPosition = new Vector3(0f, 3.909f, 5.62f);
+                go.transform.localRotation = Quaternion.Euler(2f, 0f, 0f);
+                _headlightSpot = go.AddComponent<Light>();
+                _headlightSpot.type = LightType.Spot;
+                _headlightSpot.color = new Color(1.0f, 0.90f, 0.72f);
+                _headlightSpot.intensity = 4500f;
+                _headlightSpot.range = 200f;
+                _headlightSpot.spotAngle = 36f;
+                _headlightSpot.innerSpotAngle = 14f;
+                _headlightSpot.shadows = LightShadows.None;
+            }
 
             // Warm interior pilot-house ceiling lamp illuminating the seafoam-green cab & gear machinery
             var cabGo = new GameObject("RotaryCabLamp");
@@ -314,13 +373,33 @@ namespace RotarySnowPlow
 
         private void ApplyHeadlightState()
         {
-            bool on = HeadlightOn;
+            HeadlightController.State state = HeadlightState;
+            bool on = state != HeadlightController.State.Off;
             if (_headlightSpot != null)
+            {
                 _headlightSpot.enabled = on;
-            if (_headlightLensMat != null && _headlightLensMat.HasProperty(EmissionColorProp))
-                _headlightLensMat.SetColor(EmissionColorProp, on ? new Color(2.4f, 2.0f, 1.3f) : Color.black);
+                _headlightSpot.intensity = state == HeadlightController.State.Dim ? 1800f : 4500f;
+            }
+            if (_headlightLensMat != null)
+            {
+                Color baseCol = state == HeadlightController.State.On
+                    ? new Color(1.00f, 0.94f, 0.78f)
+                    : state == HeadlightController.State.Dim
+                        ? new Color(0.95f, 0.85f, 0.62f)
+                        : new Color(0.18f, 0.17f, 0.15f);
+                Color emitCol = state == HeadlightController.State.On
+                    ? new Color(3.4f, 2.7f, 1.5f)
+                    : state == HeadlightController.State.Dim
+                        ? new Color(1.2f, 0.95f, 0.50f)
+                        : Color.black;
+
+                if (_headlightLensMat.HasProperty(BaseColorProp))
+                    _headlightLensMat.SetColor(BaseColorProp, baseCol);
+                if (_headlightLensMat.HasProperty(EmissionColorProp))
+                    _headlightLensMat.SetColor(EmissionColorProp, emitCol);
+            }
             if (_cabLamp != null)
-                _cabLamp.enabled = on || _spinFactor > 0.02f;
+                _cabLamp.enabled = CabLightOn;
             if (_fireboxLight != null)
                 _fireboxLight.intensity = Mathf.Lerp(0.8f, 2.2f, _spinFactor);
         }

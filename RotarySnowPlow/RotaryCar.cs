@@ -257,6 +257,12 @@ namespace RotarySnowPlow
                 {
                     m = CreateTransparentGlassMaterial(template, spec);
                 }
+                else if (spec.Emission.HasValue)
+                {
+                    m = CreateEmissiveMaterial(template, matName, spec);
+                    if (spec.IsHeadlight)
+                        litMaterial = m;
+                }
                 else
                 {
                     m = new Material(template) { name = "Rotary " + matName };
@@ -285,17 +291,6 @@ namespace RotarySnowPlow
                                 m.SetFloat("_BumpScale", spec.BumpScale);
                         }
                     }
-
-                    if (spec.Emission.HasValue)
-                    {
-                        if (m.HasProperty("_EmissionColor"))
-                        {
-                            m.EnableKeyword("_EMISSION");
-                            m.SetColor("_EmissionColor", spec.Emission.Value);
-                        }
-                        if (spec.IsHeadlight)
-                            litMaterial = m;
-                    }
                 }
 
                 materials[i] = m;
@@ -306,6 +301,38 @@ namespace RotarySnowPlow
             renderer.sharedMaterials = materials;
             painter?.AddTarget(renderer, classes);
             return renderer;
+        }
+
+        private static Material CreateEmissiveMaterial(Material fallbackTemplate, string matName, MaterialSpec spec)
+        {
+            // Railroader's custom car paint shader does not emit HDR light; use URP Lit so
+            // headlight lenses, illuminated number boards, markers, and firebox embers actually glow.
+            Shader urpLit = Shader.Find("Universal Render Pipeline/Lit")
+                            ?? Shader.Find("Universal Render Pipeline/Simple Lit");
+            Material m = urpLit != null
+                ? new Material(urpLit) { name = "Rotary " + matName }
+                : new Material(fallbackTemplate) { name = "Rotary " + matName };
+
+            if (urpLit == null)
+            {
+                m.DisableKeyword("_PAINTMAP_ENABLE");
+                foreach (int propId in m.GetTexturePropertyNameIDs())
+                    m.SetTexture(propId, null);
+            }
+
+            if (m.HasProperty("_BaseColor"))
+                m.SetColor("_BaseColor", spec.Colour);
+            if (m.HasProperty("_Color"))
+                m.SetColor("_Color", spec.Colour);
+            Weather(m, spec.Smoothness, spec.Metallic);
+
+            if (spec.Emission.HasValue && m.HasProperty("_EmissionColor"))
+            {
+                m.EnableKeyword("_EMISSION");
+                m.SetColor("_EmissionColor", spec.Emission.Value);
+                m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+            }
+            return m;
         }
 
         private static Material CreateTransparentGlassMaterial(Material fallbackTemplate, MaterialSpec spec)

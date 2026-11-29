@@ -100,9 +100,24 @@ def rotary_components():
     # Lettering board sits on the wooden boiler house between the 3-window & 2-window groups:
     # Blender Y(15.4) = (15.4 - 20.8125)*0.3048 = -1.650 m; Z(8.95) = 2.728 m; X = ±1.495 m.
     # Number below board: Z(7.95) = 2.423 m.
+    # Pyle-National front headlight lens sits at (0, 3.909, 5.593) inside visor ending at Z=5.668.
     x = 1.495
     z_y = -1.650
     return {
+        "headlight": {
+            "kind": "Headlight",
+            "driver": "Headlight",
+            "forward": True,
+            "lighting": "ShadowCasting",
+            "name": "Headlight",
+            "transform": {
+                "position": [0.0, 3.909, 5.605],
+                "rotation": [0.0, 0.0, 0.0, 1.0],
+                "scale": [0.92, 0.92, 0.6],
+            },
+            "parent": None,
+            "enabled": True,
+        },
         "rotary-road-1": decal("Rotary Road Name 1", "Text", "lettering, rotaryRoad", [x, 2.73, z_y], [1.32, 0.22], RIGHT),
         "rotary-road-2": decal("Rotary Road Name 2", "Text", "lettering, rotaryRoad", [-x, 2.73, z_y], [1.32, 0.22], LEFT),
         "rotary-num-1": decal("Rotary Number 1", "RoadNumber", "lettering, roadNumber", [x, 2.38, z_y], [0.95, 0.18], RIGHT),
