@@ -3,7 +3,7 @@
 from the UtahRails.net UP #074 folio elevation drawing and surviving ALCO-Cooke Leslie prototypes
 (D&RGW OM / OY close-up construction details).
 
-    blender -b --python-exit-code 1 -P rotary_up900074.py -- <out_dir> [--tex-dir <dir>] [--no-preview]
+    blender -b --python-exit-code 1 -P rotary_up900074.py -- <out_dir> [--tex-dir <dir>] [--save-blend <file.blend>] [--no-preview]
 
 Key blueprint dimensions (UP Diagram ~074):
   - Total length (rear end sill to rotor nose cone tip): 39'-10 3/4" (12.160 m)
@@ -39,12 +39,16 @@ from mathutils import Matrix, Vector
 ARGS = sys.argv[sys.argv.index("--") + 1:]
 OUT = ARGS[0]
 TEX_DIR = None
+SAVE_BLEND = None
 DO_PREVIEW = True
 
 idx = 1
 while idx < len(ARGS):
     if ARGS[idx] == "--tex-dir" and idx + 1 < len(ARGS):
         TEX_DIR = ARGS[idx + 1]
+        idx += 1
+    elif ARGS[idx] == "--save-blend" and idx + 1 < len(ARGS):
+        SAVE_BLEND = ARGS[idx + 1]
         idx += 1
     elif ARGS[idx] == "--no-preview":
         DO_PREVIEW = False
@@ -1818,6 +1822,12 @@ def build_and_render():
     export_obj(obj_chute, "up900074-chute.obj")
     export_obj(obj_trucks, "up900074-trucks.obj")
     export_obj(obj_tender, "up900074-tender.obj")
+
+    if SAVE_BLEND:
+        os.makedirs(os.path.dirname(os.path.abspath(SAVE_BLEND)), exist_ok=True)
+        bpy.ops.file.pack_all()
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(SAVE_BLEND), compress=True)
+        print(f"SAVED BLEND {SAVE_BLEND}: bytes={os.path.getsize(SAVE_BLEND)}")
 
     if not DO_PREVIEW:
         return
