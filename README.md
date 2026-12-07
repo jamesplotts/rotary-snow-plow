@@ -1,6 +1,8 @@
 # ALCO-Cooke Rotary Snow Plow (UP 03005 / 074 / 900074)
 
-A playable 1922 ALCO-Cooke Leslie-type steam rotary snow plow and matching USRA riveted steel coal/water tender for Railroader 0.6+, modelled from the UtahRails.net UP #074 elevation diagram and close-up photographs of surviving Cooke/ALCO rotaries (D&RGW OM & OY). Download it from [Nexus Mods](https://www.nexusmods.com/railroader/mods/2446).
+Mod Catalog: https://jamesplotts.github.io/railroader-mods/#mod=rotary-snow-plow
+
+A playable 1922 ALCO-Cooke Leslie-type steam rotary snow plow and matching USRA riveted steel coal/water tender for Railroader 0.6+, modelled from the UtahRails.net UP #074 elevation diagram and close-up photographs of surviving Cooke/ALCO rotaries (D&RGW OM & OY). Download it from the [Releases](https://github.com/jamesplotts/rotary-snow-plow/releases) page.
 
 ## Features
 - **UP 900074 Rotary Snow Plow**: 39'-10 3/4" overall, 17'-6" truck centres, hollow wooden tongue-and-groove boiler house & elevated pilot house with clear passenger-car glass windows and open rear coal gangway, exposed riveted cylindrical rotor drum, flared rounded-corner scoop cowl with wing adjustment slots, 4-bolt gusset stay-rods & tubular pipe braces, 10-scoop Leslie cutting wheel with riveted wedge spokes, hinged reversible knives & conical nose hub ice-breaker spikes, authentic single-flat-plate reversible flip-over snow discharge chute, sliding cab doors on overhead tracks, hinged bull-gear & cylinder side access hatches, under-frame flanger, brass chime whistle & safety valves, flared smokestack, Pyle-National headlight, and clean coupler/hose-free front rotor end.
