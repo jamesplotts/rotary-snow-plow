@@ -32,7 +32,7 @@
     <Message Importance="high" Text="RotarySnowPlow deployed to $(ModDevDir)" />
   </Target>
 
-  <!-- Release: bin/stage/RotarySnowPlow/ plus bin/RotarySnowPlow_<version>.zip for Nexus/GitHub. -->
+  <!-- Release: bin/stage/RotarySnowPlow/ plus bin/RotarySnowPlow_<version>.zip for GitHub Releases. -->
   <Target Name="PackageRelease" AfterTargets="RenderManifest" Condition="'$(Configuration)' == 'Release'">
     <PropertyGroup>
       <PackRoot>$(MSBuildThisFileDirectory)bin/</PackRoot>
