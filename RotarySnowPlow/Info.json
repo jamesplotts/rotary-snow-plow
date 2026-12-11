@@ -3,6 +3,7 @@
   "version": "__VERSION__",
   "name": "ALCO-Cooke Rotary Snow Plow",
   "author": "jamesplotts",
+  "url": "https://github.com/jamesplotts/rotary-snow-plow",
   "description": "1922 ALCO-Cooke Leslie-type steam rotary snow plow (UP 03005 / 074 / 900074) and USRA coal/water tender, with Equipment-tab controls for the spinning 10-scoop cutting wheel, reversible flip-over snow discharge chute, coal & water consumption, smokestack exhaust, snow-throw plume, and headlight.",
   "assemblies": [
     "RotarySnowPlow.dll"
