@@ -2,8 +2,6 @@
 
 **Download:** [railroadermods.com/mod/rotary-snow-plow](https://railroadermods.com/mod/rotary-snow-plow) (virus-scanned releases), or install and keep it updated with the [Switchyard mod manager](https://github.com/jamesplotts/switchyard).
 
-Mod Catalog: https://jamesplotts.github.io/railroader-mods/#mod=rotary-snow-plow
-
 A playable 1922 ALCO-Cooke Leslie-type steam rotary snow plow and matching USRA riveted steel coal/water tender for Railroader 0.6+, modelled from the UtahRails.net UP #074 elevation diagram and close-up photographs of surviving Cooke/ALCO rotaries (D&RGW OM & OY). Download it from the [Releases](https://github.com/jamesplotts/rotary-snow-plow/releases) page.
 
 ## Features
